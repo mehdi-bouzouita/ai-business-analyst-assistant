@@ -1,0 +1,882 @@
+{
+  "analysis": {
+    "assumptions": [
+      "Salesforce will remain the CRM for this initiative, subject to confirmation.",
+      "Business owners will define and approve routing, qualification and duplicate-matching rules.",
+      "Authorized employees will remain responsible for reviewing flagged duplicates and AI-generated customer communications.",
+      "The two-hour response objective refers to an average; the measurement window and eligible responses require confirmation."
+    ],
+    "automation_opportunities": [
+      {
+        "complexity": "Unknown",
+        "description": "Automate lead assignment and owner notification.",
+        "expected_benefit": "Reduce manual assignment delays and support faster follow-up.",
+        "human_oversight": "Business owners approve rules and resolve flagged exceptions.",
+        "id": "AUTO-01",
+        "integration": "Salesforce and lead-channel interfaces, subject to capability assessment.",
+        "proposed_action": "Apply approved rules, assign an owner and flag unassignable leads.",
+        "requirement_ids": [
+          "FR-01",
+          "FR-02"
+        ],
+        "trigger": "A lead is received or becomes eligible for routing."
+      },
+      {
+        "complexity": "Unknown",
+        "description": "Assist lead qualification.",
+        "expected_benefit": "Support more consistent qualification.",
+        "human_oversight": "Authorized employees review recommendations and business owners approve criteria.",
+        "id": "AUTO-02",
+        "integration": "Salesforce and a suitable qualification capability, subject to assessment.",
+        "proposed_action": "Produce a qualification recommendation with supporting factors.",
+        "requirement_ids": [
+          "FR-03"
+        ],
+        "trigger": "A lead has the inputs required by agreed qualification criteria."
+      },
+      {
+        "complexity": "Unknown",
+        "description": "Detect potential duplicate customer records.",
+        "expected_benefit": "Reduce the manual effort needed to identify duplicate records.",
+        "human_oversight": "Authorized employees review matches and decide whether records should be merged.",
+        "id": "AUTO-03",
+        "integration": "Salesforce customer records and a matching capability, subject to assessment.",
+        "proposed_action": "Flag potential matches without automatically merging records.",
+        "requirement_ids": [
+          "FR-04"
+        ],
+        "trigger": "A new or updated record is checked against existing records."
+      },
+      {
+        "complexity": "Unknown",
+        "description": "Draft interaction summaries with AI assistance.",
+        "expected_benefit": "Reduce manual summarization effort and improve access to interaction context.",
+        "human_oversight": "An employee reviews and corrects the summary; any AI-generated customer communication requires authorized review and approval before sending.",
+        "id": "AUTO-04",
+        "integration": "Available interaction data, Salesforce and an approved AI capability, subject to assessment.",
+        "proposed_action": "Generate a draft summary for review and correction.",
+        "requirement_ids": [
+          "FR-05",
+          "FR-06"
+        ],
+        "trigger": "An employee requests a summary of an available customer interaction."
+      }
+    ],
+    "business_requirements": [
+      {
+        "description": "Route incoming leads promptly to an appropriate owner and support timely initial follow-up.",
+        "evidence": {
+          "origin": "inferred",
+          "rationale": "Automated routing and a shorter initial response time require a usable assignment and follow-up process.",
+          "source_quote": null
+        },
+        "id": "BR-01",
+        "objective_ids": [
+          "BO-01",
+          "BO-02"
+        ],
+        "priority": "Must",
+        "priority_rationale": "Proposed as essential to the requested routing and response-time objective."
+      },
+      {
+        "description": "Support consistent lead qualification and identify potential duplicate customer records.",
+        "evidence": {
+          "origin": "explicit",
+          "rationale": "The company explicitly requests qualification and duplicate detection.",
+          "source_quote": "The company wants to introduce automated lead routing, intelligent lead qualification, duplicate detection and AI-assisted customer interaction summaries."
+        },
+        "id": "BR-02",
+        "objective_ids": [
+          "BO-02",
+          "BO-03"
+        ],
+        "priority": "Must",
+        "priority_rationale": "Proposed as essential because both capabilities were requested."
+      },
+      {
+        "description": "Provide AI-assisted interaction summaries and explainable recommendations, with authorized review before any AI-generated customer communication is sent.",
+        "evidence": {
+          "origin": "inferred",
+          "rationale": "This combines the requested summaries with the stated explainability and communication-review obligations.",
+          "source_quote": null
+        },
+        "id": "BR-03",
+        "objective_ids": [
+          "BO-02",
+          "BO-04"
+        ],
+        "priority": "Must",
+        "priority_rationale": "Proposed as essential to the requested AI capability and mandatory review control."
+      },
+      {
+        "description": "Give management visibility into response times, conversion rates, pipeline performance and customer satisfaction.",
+        "evidence": {
+          "origin": "explicit",
+          "rationale": "The requested dashboard measures are explicitly stated.",
+          "source_quote": "Management requires dashboards to monitor response times, conversion rates, pipeline performance and customer satisfaction."
+        },
+        "id": "BR-04",
+        "objective_ids": [
+          "BO-01",
+          "BO-03"
+        ],
+        "priority": "Must",
+        "priority_rationale": "Proposed as essential because management requires these dashboards."
+      },
+      {
+        "description": "Protect customer data through privacy controls, role-based access and auditable activity.",
+        "evidence": {
+          "origin": "explicit",
+          "rationale": "The source explicitly mandates these controls.",
+          "source_quote": "Customer data privacy, role-based access and auditability are mandatory."
+        },
+        "id": "BR-05",
+        "objective_ids": [
+          "BO-04"
+        ],
+        "priority": "Must",
+        "priority_rationale": "Proposed as essential because these controls are mandatory in the source."
+      }
+    ],
+    "constraints": [
+      {
+        "description": "Salesforce is the company's existing CRM.",
+        "evidence": {
+          "origin": "explicit",
+          "rationale": "The source identifies the existing CRM; its edition and capabilities are not confirmed.",
+          "source_quote": "The company uses Salesforce as its CRM , but lead qualification, assignment and follow-up remain largely manual."
+        }
+      },
+      {
+        "description": "AI recommendations must be explainable and AI-generated customer communications require authorized employee review before sending.",
+        "evidence": {
+          "origin": "explicit",
+          "rationale": "The source states these mandatory AI controls.",
+          "source_quote": "AI-generated recommendations must be explainable. Customer communications generated by AI must be reviewed by an authorized employee before being sent."
+        }
+      },
+      {
+        "description": "Customer data privacy, role-based access and auditability are mandatory.",
+        "evidence": {
+          "origin": "explicit",
+          "rationale": "The source explicitly mandates these controls.",
+          "source_quote": "Customer data privacy, role-based access and auditability are mandatory."
+        }
+      }
+    ],
+    "executive_summary": "The company seeks to automate lead qualification, routing, duplicate detection and interaction summaries while improving response times and pipeline visibility. This draft proposes requirements and controls for stakeholder review; priorities and implementation choices are not yet confirmed.",
+    "in_scope": [
+      "Lead capture or integration from the website, email and customer referrals into the lead workflow.",
+      "Automated routing, intelligent qualification, duplicate detection and AI-assisted interaction summaries.",
+      "Dashboards for response times, conversion rates, pipeline performance and customer satisfaction.",
+      "Explainability, employee review of AI-generated communications, privacy, role-based access and auditability."
+    ],
+    "kpis": [
+      {
+        "baseline": "24 hours, as reported",
+        "data_source": "Lead receipt and first-response timestamps; exact sources to be confirmed.",
+        "formula": "Sum of elapsed time from lead receipt to first qualifying response / number of leads with a qualifying response, using the agreed reporting window.",
+        "frequency": "Proposed: weekly",
+        "id": "KPI-01",
+        "name": "Average initial lead response time",
+        "objective_ids": [
+          "BO-01"
+        ],
+        "proposed_target": "2 hours average, subject to measurement definition",
+        "unit": "hours"
+      },
+      {
+        "baseline": null,
+        "data_source": "Salesforce lead and conversion records; definition and data availability to be confirmed.",
+        "formula": "Number of leads converted under the agreed definition / number of eligible leads in the agreed cohort × 100.",
+        "frequency": "Proposed: monthly",
+        "id": "KPI-02",
+        "name": "Lead conversion rate",
+        "objective_ids": [
+          "BO-03"
+        ],
+        "proposed_target": null,
+        "unit": "%"
+      },
+      {
+        "baseline": null,
+        "data_source": "Salesforce opportunity records, subject to confirmation.",
+        "formula": "Sum of qualifying open opportunity values, grouped by agreed pipeline stage.",
+        "frequency": "Proposed: monthly",
+        "id": "KPI-03",
+        "name": "Pipeline performance",
+        "objective_ids": [
+          "BO-03"
+        ],
+        "proposed_target": null,
+        "unit": "currency, to be confirmed"
+      },
+      {
+        "baseline": null,
+        "data_source": "Customer satisfaction response source to be identified.",
+        "formula": "Number of responses meeting the agreed satisfaction threshold / number of eligible responses × 100.",
+        "frequency": "Proposed: monthly",
+        "id": "KPI-04",
+        "name": "Customer satisfaction",
+        "objective_ids": [
+          "BO-02",
+          "BO-03"
+        ],
+        "proposed_target": null,
+        "unit": "%"
+      }
+    ],
+    "objectives": [
+      {
+        "description": "Reduce average initial lead response time from 24 hours toward two hours.",
+        "evidence": {
+          "origin": "explicit",
+          "rationale": "The source states both the reported baseline and management's desired outcome.",
+          "source_quote": "The average initial response time is 24 hours. Management wants to reduce it to two hours and improve the consistency of customer interactions."
+        },
+        "id": "BO-01"
+      },
+      {
+        "description": "Improve the consistency of customer interactions and lead handling.",
+        "evidence": {
+          "origin": "explicit",
+          "rationale": "Management explicitly wants more consistent interactions.",
+          "source_quote": "Management wants to reduce it to two hours and improve the consistency of customer interactions."
+        },
+        "id": "BO-02"
+      },
+      {
+        "description": "Improve record quality and management visibility into lead and pipeline performance.",
+        "evidence": {
+          "origin": "inferred",
+          "rationale": "Duplicate records and limited visibility are reported problems, and management requests performance dashboards.",
+          "source_quote": null
+        },
+        "id": "BO-03"
+      },
+      {
+        "description": "Ensure customer data and AI-assisted activities are governed and accountable.",
+        "evidence": {
+          "origin": "inferred",
+          "rationale": "The stated privacy, access, audit, explainability and review obligations imply a governance objective.",
+          "source_quote": null
+        },
+        "id": "BO-04"
+      }
+    ],
+    "open_questions": [
+      {
+        "question": "What are the approved budget, deadline, Salesforce edition and available integration capabilities?",
+        "rationale": "These determine feasibility, sequencing and implementation options."
+      },
+      {
+        "question": "How are leads from the website, email and referrals currently captured, and which channels can provide reliable receipt and response timestamps?",
+        "rationale": "Integration design and response-time reporting depend on the existing data flows."
+      },
+      {
+        "question": "What qualification criteria, routing rules, ownership exceptions and duplicate-matching rules should be used?",
+        "rationale": "These rules are necessary to configure and validate the workflow."
+      },
+      {
+        "question": "Which employees can review duplicates and approve AI-generated communications, and should the solution generate communications at all?",
+        "rationale": "Authorization and the conditional scope of communication generation are not defined."
+      },
+      {
+        "question": "What are the agreed definitions, reporting periods and data sources for conversion, pipeline performance and customer satisfaction?",
+        "rationale": "Dashboard calculations and data availability cannot be finalized without them."
+      },
+      {
+        "question": "Does the two-hour response target apply continuously or only during business hours, and what constitutes an initial response?",
+        "rationale": "These decisions affect both measurement and operational expectations."
+      },
+      {
+        "question": "What privacy obligations, AI provider restrictions, access roles, audit events and retention periods apply?",
+        "rationale": "The mandatory controls need specific, testable implementation criteria."
+      }
+    ],
+    "out_of_scope": [
+      "Replacement of Salesforce, pending confirmation."
+    ],
+    "problem_statement": "Lead qualification, assignment and follow-up are largely manual, contributing to duplicate records, inconsistent follow-up and limited pipeline visibility. The reported average initial response time is 24 hours, compared with management's desired two hours.",
+    "risks": [
+      {
+        "description": "Unconfirmed Salesforce edition or integration capabilities may limit the proposed workflow.",
+        "id": "R-01",
+        "impact": "Unknown",
+        "likelihood": "Unknown",
+        "mitigation": "Assess edition, interfaces and channel integration options before selecting a design."
+      },
+      {
+        "description": "Poorly defined qualification, routing or matching rules could misdirect leads or flag unrelated records.",
+        "id": "R-02",
+        "impact": "High",
+        "likelihood": "Unknown",
+        "mitigation": "Agree and test rules with business owners; provide exception handling and human duplicate review."
+      },
+      {
+        "description": "Inaccurate AI summaries or recommendations could affect customer interactions or decisions.",
+        "id": "R-03",
+        "impact": "High",
+        "likelihood": "Unknown",
+        "mitigation": "Show supporting factors, enable corrections and require authorized review of AI-generated communications."
+      },
+      {
+        "description": "Incomplete timestamps or unavailable satisfaction data could make dashboards misleading.",
+        "id": "R-04",
+        "impact": "Medium",
+        "likelihood": "Unknown",
+        "mitigation": "Agree metric definitions, validate data coverage and label unavailable measures."
+      },
+      {
+        "description": "Customer data could be exposed through inappropriate access or AI processing.",
+        "id": "R-05",
+        "impact": "High",
+        "likelihood": "Unknown",
+        "mitigation": "Assess data flows and provider terms, restrict access and establish privacy and audit controls before deployment."
+      }
+    ],
+    "stakeholders": [
+      {
+        "evidence": {
+          "origin": "explicit",
+          "rationale": "The source identifies sales representatives as users.",
+          "source_quote": "Sales representatives, marketing specialists, customer service agents, sales managers and IT administrators will use the solution."
+        },
+        "id": "ST-01",
+        "needs": [
+          "Timely lead assignments",
+          "Qualification context and interaction summaries"
+        ],
+        "role": "Sales representatives"
+      },
+      {
+        "evidence": {
+          "origin": "inferred",
+          "rationale": "Marketing is a named user group; its detailed workflow needs require confirmation.",
+          "source_quote": null
+        },
+        "id": "ST-02",
+        "needs": [
+          "Visibility into lead qualification and conversion"
+        ],
+        "role": "Marketing specialists"
+      },
+      {
+        "evidence": {
+          "origin": "inferred",
+          "rationale": "Customer service is a named user group; access and workflow needs require confirmation.",
+          "source_quote": null
+        },
+        "id": "ST-03",
+        "needs": [
+          "Relevant customer interaction context",
+          "Consistent customer communications"
+        ],
+        "role": "Customer service agents"
+      },
+      {
+        "evidence": {
+          "origin": "inferred",
+          "rationale": "Sales managers are named users and management requests dashboards; their respective permissions remain to be agreed.",
+          "source_quote": null
+        },
+        "id": "ST-04",
+        "needs": [
+          "Performance dashboards",
+          "Visibility into response and pipeline outcomes"
+        ],
+        "role": "Sales managers and management"
+      },
+      {
+        "evidence": {
+          "origin": "inferred",
+          "rationale": "IT administrators are named users; their precise operational responsibilities are not specified.",
+          "source_quote": null
+        },
+        "id": "ST-05",
+        "needs": [
+          "Manage access and integrations",
+          "Support auditability and privacy controls"
+        ],
+        "role": "IT administrators"
+      }
+    ],
+    "system_requirements": [
+      {
+        "business_requirement_ids": [
+          "BR-01",
+          "BR-04"
+        ],
+        "category": "functional",
+        "description": "Capture or integrate leads from the website, email and referrals with Salesforce, and record their source and receipt time.",
+        "evidence": {
+          "origin": "inferred",
+          "rationale": "The stated lead channels and dashboard needs require accessible lead and timing data; integration details are unconfirmed.",
+          "source_quote": null
+        },
+        "id": "FR-01",
+        "priority": "Must",
+        "priority_rationale": "Proposed as necessary for a consistent lead workflow and response-time measurement."
+      },
+      {
+        "business_requirement_ids": [
+          "BR-01"
+        ],
+        "category": "functional",
+        "description": "Apply approved routing rules to assign leads and notify the assigned owner; flag leads that cannot be assigned for human handling.",
+        "evidence": {
+          "origin": "proposed",
+          "rationale": "Rules, notifications and exception handling are recommended operational details.",
+          "source_quote": null
+        },
+        "id": "FR-02",
+        "priority": "Must",
+        "priority_rationale": "Proposed to deliver automated routing without leaving exceptions unattended."
+      },
+      {
+        "business_requirement_ids": [
+          "BR-02",
+          "BR-03"
+        ],
+        "category": "functional",
+        "description": "Provide qualification recommendations using agreed criteria and show the factors supporting each recommendation.",
+        "evidence": {
+          "origin": "inferred",
+          "rationale": "Qualification is requested and AI-generated recommendations must be explainable; criteria remain unconfirmed.",
+          "source_quote": null
+        },
+        "id": "FR-03",
+        "priority": "Must",
+        "priority_rationale": "Proposed to deliver intelligent qualification and explainability."
+      },
+      {
+        "business_requirement_ids": [
+          "BR-02",
+          "BR-05"
+        ],
+        "category": "functional",
+        "description": "Flag potential duplicate customer records for authorized employee review rather than automatically merging them.",
+        "evidence": {
+          "origin": "proposed",
+          "rationale": "Human review before merging is a recommended safeguard; matching and merge rules need agreement.",
+          "source_quote": null
+        },
+        "id": "FR-04",
+        "priority": "Must",
+        "priority_rationale": "Proposed to address duplicate records while limiting erroneous merges."
+      },
+      {
+        "business_requirement_ids": [
+          "BR-03"
+        ],
+        "category": "functional",
+        "description": "Generate AI-assisted customer interaction summaries for employee review and correction.",
+        "evidence": {
+          "origin": "proposed",
+          "rationale": "AI-assisted summaries are requested; review and correction are recommended safeguards.",
+          "source_quote": null
+        },
+        "id": "FR-05",
+        "priority": "Must",
+        "priority_rationale": "Proposed to deliver the explicitly requested summary capability with a quality check."
+      },
+      {
+        "business_requirement_ids": [
+          "BR-03",
+          "BR-05"
+        ],
+        "category": "functional",
+        "description": "If the solution generates customer communications, prevent sending until an authorized employee has reviewed and approved the communication.",
+        "evidence": {
+          "origin": "explicit",
+          "rationale": "The source mandates review; approval and the send control are proposed means of enforcing it.",
+          "source_quote": "Customer communications generated by AI must be reviewed by an authorized employee before being sent."
+        },
+        "id": "FR-06",
+        "priority": "Must",
+        "priority_rationale": "Proposed as mandatory whenever AI-generated communication is supported."
+      },
+      {
+        "business_requirement_ids": [
+          "BR-04"
+        ],
+        "category": "functional",
+        "description": "Provide dashboards for response time, conversion, pipeline performance and customer satisfaction using agreed definitions and available data.",
+        "evidence": {
+          "origin": "explicit",
+          "rationale": "Management explicitly specifies these dashboard categories.",
+          "source_quote": "Management requires dashboards to monitor response times, conversion rates, pipeline performance and customer satisfaction."
+        },
+        "id": "FR-07",
+        "priority": "Must",
+        "priority_rationale": "Proposed to satisfy management's dashboard requirement."
+      },
+      {
+        "business_requirement_ids": [
+          "BR-05"
+        ],
+        "category": "non-functional",
+        "description": "Enforce role-based access and customer data privacy controls for lead data, AI inputs and outputs.",
+        "evidence": {
+          "origin": "inferred",
+          "rationale": "Mandatory privacy and role-based access must extend to data used by the proposed solution.",
+          "source_quote": null
+        },
+        "id": "NFR-01",
+        "priority": "Must",
+        "priority_rationale": "Proposed as mandatory to meet the stated privacy and access obligations."
+      },
+      {
+        "business_requirement_ids": [
+          "BR-05"
+        ],
+        "category": "non-functional",
+        "description": "Maintain auditable records of access and material workflow actions, including assignments, duplicate decisions and communication approvals, subject to agreed retention rules.",
+        "evidence": {
+          "origin": "proposed",
+          "rationale": "Auditability is mandatory; the specific events and retention rules are proposed for confirmation.",
+          "source_quote": null
+        },
+        "id": "NFR-02",
+        "priority": "Must",
+        "priority_rationale": "Proposed as necessary to meet the auditability obligation."
+      }
+    ],
+    "title": "Salesforce Lead Management Automation — Draft for Review",
+    "user_stories": [
+      {
+        "acceptance_criteria": [
+          "Given an eligible lead from a supported channel, when it is received, then its source and receipt time are recorded in the Salesforce lead workflow.",
+          "Given a lead that matches an approved routing rule, when routing runs, then an owner is assigned and notified.",
+          "Given a lead that cannot be assigned, when routing runs, then it is flagged for human handling."
+        ],
+        "benefit": "Reduce delays and missed follow-up.",
+        "id": "US-01",
+        "requirement_ids": [
+          "FR-01",
+          "FR-02"
+        ],
+        "stakeholder_id": "ST-01",
+        "want": "Receive assigned leads with enough information to follow up promptly."
+      },
+      {
+        "acceptance_criteria": [
+          "Given a lead with the inputs required by agreed criteria, when qualification is requested, then a recommendation and its supporting factors are displayed.",
+          "Given a lead matching the agreed duplicate-detection rules, when it is checked, then potential matches are flagged for authorized review and are not automatically merged."
+        ],
+        "benefit": "Support consistent qualification and cleaner records.",
+        "id": "US-02",
+        "requirement_ids": [
+          "FR-03",
+          "FR-04"
+        ],
+        "stakeholder_id": "ST-02",
+        "want": "Review qualification recommendations and potential duplicate records."
+      },
+      {
+        "acceptance_criteria": [
+          "Given an interaction available to the solution, when a summary is generated, then an employee can review and correct it.",
+          "Given an AI-generated customer communication, when an attempt is made to send it without authorized review and approval, then sending is blocked.",
+          "Given an AI-generated customer communication approved by an authorized employee, when sending is requested, then the approval condition is satisfied."
+        ],
+        "benefit": "Use customer context while retaining employee accountability.",
+        "id": "US-03",
+        "requirement_ids": [
+          "FR-05",
+          "FR-06"
+        ],
+        "stakeholder_id": "ST-03",
+        "want": "Review AI-assisted summaries and approve any AI-generated customer communication before sending."
+      },
+      {
+        "acceptance_criteria": [
+          "Given available source data and agreed metric definitions, when a manager opens the dashboard, then response time, conversion, pipeline performance and customer satisfaction measures are displayed.",
+          "Given a measure with unavailable source data, when the dashboard is viewed, then the measure is identified as unavailable rather than presented as a measured value."
+        ],
+        "benefit": "Monitor response times and pipeline outcomes.",
+        "id": "US-04",
+        "requirement_ids": [
+          "FR-07"
+        ],
+        "stakeholder_id": "ST-04",
+        "want": "View agreed lead and customer performance measures."
+      },
+      {
+        "acceptance_criteria": [
+          "Given a user without the required role, when the user attempts to access restricted customer data or an AI output, then access is denied.",
+          "Given a material action covered by the agreed audit policy, when it occurs, then an audit record is available to an authorized administrator."
+        ],
+        "benefit": "Support privacy, accountability and operational oversight.",
+        "id": "US-05",
+        "requirement_ids": [
+          "NFR-01",
+          "NFR-02"
+        ],
+        "stakeholder_id": "ST-05",
+        "want": "Control access and inspect relevant workflow audit records."
+      }
+    ]
+  },
+  "quality_report": {
+    "issues": [
+      {
+        "code": "objective_without_kpi",
+        "message": "No KPI measures this objective.",
+        "path": "objectives[3]",
+        "severity": "warning"
+      },
+      {
+        "code": "risk_rating_pending",
+        "message": "Confirm impact and likelihood; unknown is preferable to invented ratings.",
+        "path": "risks[0]",
+        "severity": "warning"
+      },
+      {
+        "code": "risk_rating_pending",
+        "message": "Confirm impact and likelihood; unknown is preferable to invented ratings.",
+        "path": "risks[1]",
+        "severity": "warning"
+      },
+      {
+        "code": "risk_rating_pending",
+        "message": "Confirm impact and likelihood; unknown is preferable to invented ratings.",
+        "path": "risks[2]",
+        "severity": "warning"
+      },
+      {
+        "code": "risk_rating_pending",
+        "message": "Confirm impact and likelihood; unknown is preferable to invented ratings.",
+        "path": "risks[3]",
+        "severity": "warning"
+      },
+      {
+        "code": "risk_rating_pending",
+        "message": "Confirm impact and likelihood; unknown is preferable to invented ratings.",
+        "path": "risks[4]",
+        "severity": "warning"
+      },
+      {
+        "code": "must_priority_concentration",
+        "message": "At least 80% of requirements are Must; review trade-offs. This is a product heuristic, not a MoSCoW rule.",
+        "path": "requirements",
+        "severity": "warning"
+      }
+    ],
+    "metrics": {
+      "explicit_quotes_total": 11,
+      "explicit_quotes_verified": 11,
+      "identifier_count": 41,
+      "in_scope_system_requirements_total": 9,
+      "in_scope_system_requirements_with_story": 9,
+      "objectives_total": 4,
+      "objectives_with_kpi": 3,
+      "priority_distribution": {
+        "Could": 0,
+        "Must": 14,
+        "Should": 0,
+        "Won't": 0
+      },
+      "references_total": 47,
+      "references_valid": 47,
+      "unique_identifier_count": 41
+    },
+    "rules_version": "1.0",
+    "status": "review_needed",
+    "summary": {
+      "errors": 0,
+      "warnings": 7
+    },
+    "traceability": [
+      {
+        "acceptance_criteria_count": 3,
+        "business_requirement_ids": [
+          "BR-01",
+          "BR-04"
+        ],
+        "category": "functional",
+        "kpi_ids": [
+          "KPI-01",
+          "KPI-02",
+          "KPI-03",
+          "KPI-04"
+        ],
+        "objective_ids": [
+          "BO-01",
+          "BO-02",
+          "BO-03"
+        ],
+        "priority": "Must",
+        "system_requirement_id": "FR-01",
+        "user_story_ids": [
+          "US-01"
+        ]
+      },
+      {
+        "acceptance_criteria_count": 3,
+        "business_requirement_ids": [
+          "BR-01"
+        ],
+        "category": "functional",
+        "kpi_ids": [
+          "KPI-01",
+          "KPI-04"
+        ],
+        "objective_ids": [
+          "BO-01",
+          "BO-02"
+        ],
+        "priority": "Must",
+        "system_requirement_id": "FR-02",
+        "user_story_ids": [
+          "US-01"
+        ]
+      },
+      {
+        "acceptance_criteria_count": 2,
+        "business_requirement_ids": [
+          "BR-02",
+          "BR-03"
+        ],
+        "category": "functional",
+        "kpi_ids": [
+          "KPI-02",
+          "KPI-03",
+          "KPI-04"
+        ],
+        "objective_ids": [
+          "BO-02",
+          "BO-03",
+          "BO-04"
+        ],
+        "priority": "Must",
+        "system_requirement_id": "FR-03",
+        "user_story_ids": [
+          "US-02"
+        ]
+      },
+      {
+        "acceptance_criteria_count": 2,
+        "business_requirement_ids": [
+          "BR-02",
+          "BR-05"
+        ],
+        "category": "functional",
+        "kpi_ids": [
+          "KPI-02",
+          "KPI-03",
+          "KPI-04"
+        ],
+        "objective_ids": [
+          "BO-02",
+          "BO-03",
+          "BO-04"
+        ],
+        "priority": "Must",
+        "system_requirement_id": "FR-04",
+        "user_story_ids": [
+          "US-02"
+        ]
+      },
+      {
+        "acceptance_criteria_count": 3,
+        "business_requirement_ids": [
+          "BR-03"
+        ],
+        "category": "functional",
+        "kpi_ids": [
+          "KPI-04"
+        ],
+        "objective_ids": [
+          "BO-02",
+          "BO-04"
+        ],
+        "priority": "Must",
+        "system_requirement_id": "FR-05",
+        "user_story_ids": [
+          "US-03"
+        ]
+      },
+      {
+        "acceptance_criteria_count": 3,
+        "business_requirement_ids": [
+          "BR-03",
+          "BR-05"
+        ],
+        "category": "functional",
+        "kpi_ids": [
+          "KPI-04"
+        ],
+        "objective_ids": [
+          "BO-02",
+          "BO-04"
+        ],
+        "priority": "Must",
+        "system_requirement_id": "FR-06",
+        "user_story_ids": [
+          "US-03"
+        ]
+      },
+      {
+        "acceptance_criteria_count": 2,
+        "business_requirement_ids": [
+          "BR-04"
+        ],
+        "category": "functional",
+        "kpi_ids": [
+          "KPI-01",
+          "KPI-02",
+          "KPI-03",
+          "KPI-04"
+        ],
+        "objective_ids": [
+          "BO-01",
+          "BO-03"
+        ],
+        "priority": "Must",
+        "system_requirement_id": "FR-07",
+        "user_story_ids": [
+          "US-04"
+        ]
+      },
+      {
+        "acceptance_criteria_count": 2,
+        "business_requirement_ids": [
+          "BR-05"
+        ],
+        "category": "non-functional",
+        "kpi_ids": [],
+        "objective_ids": [
+          "BO-04"
+        ],
+        "priority": "Must",
+        "system_requirement_id": "NFR-01",
+        "user_story_ids": [
+          "US-05"
+        ]
+      },
+      {
+        "acceptance_criteria_count": 2,
+        "business_requirement_ids": [
+          "BR-05"
+        ],
+        "category": "non-functional",
+        "kpi_ids": [],
+        "objective_ids": [
+          "BO-04"
+        ],
+        "priority": "Must",
+        "system_requirement_id": "NFR-02",
+        "user_story_ids": [
+          "US-05"
+        ]
+      }
+    ]
+  },
+  "review_required": true,
+  "business_context": "A growing B2B services company with 80 employees receives approximately 600 sales leads per month through its website, email and customer referrals.\n\nThe company uses Salesforce as its CRM , but lead qualification, assignment and follow-up remain largely manual. Duplicate customer records, inconsistent follow-up and limited pipeline visibility are recurring issues.\n\nThe average initial response time is 24 hours. Management wants to reduce it to two hours and improve the consistency of customer interactions.\n\nThe company wants to introduce automated lead routing, intelligent lead qualification, duplicate detection and AI-assisted customer interaction summaries.\n\nSales representatives, marketing specialists, customer service agents, sales managers and IT administrators will use the solution.\n\nManagement requires dashboards to monitor response times, conversion rates, pipeline performance and customer satisfaction.\n\nAI-generated recommendations must be explainable. Customer communications generated by AI must be reviewed by an authorized employee before being sent.\n\nCustomer data privacy, role-based access and auditability are mandatory.\n\nThe project budget, Salesforce edition, existing integration capabilities, lead scoring criteria and implementation deadline have not yet been confirmed.",
+  "demo_metadata": {
+    "name": "CRM & Salesforce",
+    "description": "Lead routing, customer experience and responsible AI",
+    "provenance": "recorded_ai"
+  }
+}

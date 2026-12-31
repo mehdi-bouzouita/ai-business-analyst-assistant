@@ -1,0 +1,550 @@
+{
+  "business_context": "A fictional field service company coordinates 25 technicians and handles around 200 work orders per month using spreadsheets and messaging. Supervisors manually check completion evidence and prepare weekly reports. The current average closure time is three business days; management aims for two business days. Management wants a centralized work-order queue, automated status notifications and a quality review before closure. Technicians, supervisors and operations managers will use the system. A human supervisor must approve closure. The company wants to measure closure time and first-pass quality. Budget, integration platform, quality checklist and reporting definitions are not confirmed.",
+  "analysis": {
+    "title": "Field Service Operational Excellence — Draft for Review",
+    "executive_summary": "Centralize work orders, automate status notifications and retain human approval for closure. Establish reliable operational measures before committing to implementation.",
+    "problem_statement": "Manual coordination, completion checks and weekly reporting slow closure and limit visibility.",
+    "in_scope": [
+      "Work-order queue and status history",
+      "Supervisor quality review",
+      "Status notifications",
+      "Closure time and first-pass quality reporting"
+    ],
+    "out_of_scope": [
+      "Automated closure approval",
+      "Replacing field-service devices"
+    ],
+    "objectives": [
+      {
+        "id": "BO-01",
+        "description": "Reduce average closure time from three to two business days.",
+        "evidence": {
+          "origin": "explicit",
+          "source_quote": "The current average closure time is three business days; management aims for two business days.",
+          "rationale": "The business context states this objective."
+        }
+      },
+      {
+        "id": "BO-02",
+        "description": "Retain quality review before closure.",
+        "evidence": {
+          "origin": "explicit",
+          "source_quote": "A human supervisor must approve closure.",
+          "rationale": "The business context states this objective."
+        }
+      },
+      {
+        "id": "BO-03",
+        "description": "Measure operational performance.",
+        "evidence": {
+          "origin": "explicit",
+          "source_quote": "The company wants to measure closure time and first-pass quality.",
+          "rationale": "The business context states this objective."
+        }
+      }
+    ],
+    "stakeholders": [
+      {
+        "id": "ST-01",
+        "role": "Technicians",
+        "needs": [
+          "See assignments and submit completion evidence"
+        ],
+        "evidence": {
+          "origin": "inferred",
+          "source_quote": null,
+          "rationale": "Role named in context; detailed needs inferred."
+        }
+      },
+      {
+        "id": "ST-02",
+        "role": "Supervisors",
+        "needs": [
+          "Review evidence and approve closure"
+        ],
+        "evidence": {
+          "origin": "inferred",
+          "source_quote": null,
+          "rationale": "Role named in context; detailed needs inferred."
+        }
+      },
+      {
+        "id": "ST-03",
+        "role": "Operations managers",
+        "needs": [
+          "Monitor performance and backlog"
+        ],
+        "evidence": {
+          "origin": "inferred",
+          "source_quote": null,
+          "rationale": "Role named in context; detailed needs inferred."
+        }
+      }
+    ],
+    "business_requirements": [
+      {
+        "id": "BR-01",
+        "description": "Centralize work-order tracking and assignment.",
+        "priority": "Must",
+        "priority_rationale": "Core workflow needed to address manual coordination.",
+        "objective_ids": [
+          "BO-01"
+        ],
+        "evidence": {
+          "origin": "proposed",
+          "source_quote": null,
+          "rationale": "Core workflow needed to address manual coordination."
+        }
+      },
+      {
+        "id": "BR-02",
+        "description": "Require supervisor quality approval before closure.",
+        "priority": "Must",
+        "priority_rationale": "Mandatory human decision.",
+        "objective_ids": [
+          "BO-02"
+        ],
+        "evidence": {
+          "origin": "proposed",
+          "source_quote": null,
+          "rationale": "Mandatory human decision."
+        }
+      },
+      {
+        "id": "BR-03",
+        "description": "Provide operational reporting.",
+        "priority": "Must",
+        "priority_rationale": "Management explicitly requests measurement.",
+        "objective_ids": [
+          "BO-03"
+        ],
+        "evidence": {
+          "origin": "proposed",
+          "source_quote": null,
+          "rationale": "Management explicitly requests measurement."
+        }
+      },
+      {
+        "id": "BR-04",
+        "description": "Notify users of status changes.",
+        "priority": "Should",
+        "priority_rationale": "Useful for reducing follow-up; a manual queue can support initial rollout.",
+        "objective_ids": [
+          "BO-01"
+        ],
+        "evidence": {
+          "origin": "proposed",
+          "source_quote": null,
+          "rationale": "Useful for reducing follow-up; a manual queue can support initial rollout."
+        }
+      }
+    ],
+    "system_requirements": [
+      {
+        "id": "FR-01",
+        "description": "Maintain a centralized queue with assigned technician and status.",
+        "priority": "Must",
+        "priority_rationale": "Core workflow.",
+        "business_requirement_ids": [
+          "BR-01"
+        ],
+        "category": "functional",
+        "evidence": {
+          "origin": "proposed",
+          "source_quote": null,
+          "rationale": "Core workflow."
+        }
+      },
+      {
+        "id": "FR-02",
+        "description": "Allow submission of completion evidence and block closure until a supervisor approves.",
+        "priority": "Must",
+        "priority_rationale": "Enforces the required human review.",
+        "business_requirement_ids": [
+          "BR-02"
+        ],
+        "category": "functional",
+        "evidence": {
+          "origin": "proposed",
+          "source_quote": null,
+          "rationale": "Enforces the required human review."
+        }
+      },
+      {
+        "id": "FR-03",
+        "description": "Record submission, review and closure timestamps and first review result.",
+        "priority": "Must",
+        "priority_rationale": "Required data for KPI calculation.",
+        "business_requirement_ids": [
+          "BR-03"
+        ],
+        "category": "functional",
+        "evidence": {
+          "origin": "proposed",
+          "source_quote": null,
+          "rationale": "Required data for KPI calculation."
+        }
+      },
+      {
+        "id": "FR-04",
+        "description": "Display closure time and first-pass quality using agreed definitions.",
+        "priority": "Must",
+        "priority_rationale": "Required reporting.",
+        "business_requirement_ids": [
+          "BR-03"
+        ],
+        "category": "functional",
+        "evidence": {
+          "origin": "proposed",
+          "source_quote": null,
+          "rationale": "Required reporting."
+        }
+      },
+      {
+        "id": "FR-05",
+        "description": "Send status-change notifications through an approved channel.",
+        "priority": "Should",
+        "priority_rationale": "Can follow the core workflow release.",
+        "business_requirement_ids": [
+          "BR-04"
+        ],
+        "category": "functional",
+        "evidence": {
+          "origin": "proposed",
+          "source_quote": null,
+          "rationale": "Can follow the core workflow release."
+        }
+      },
+      {
+        "id": "NFR-01",
+        "description": "Deny closure approval to users without supervisor permission.",
+        "priority": "Must",
+        "priority_rationale": "Enforces authorization.",
+        "business_requirement_ids": [
+          "BR-02"
+        ],
+        "category": "non-functional",
+        "evidence": {
+          "origin": "proposed",
+          "source_quote": null,
+          "rationale": "Enforces authorization."
+        }
+      }
+    ],
+    "user_stories": [
+      {
+        "id": "US-01",
+        "stakeholder_id": "ST-01",
+        "want": "view assignments and submit completion evidence",
+        "benefit": "track work without scattered messages",
+        "requirement_ids": [
+          "FR-01",
+          "FR-02"
+        ],
+        "acceptance_criteria": [
+          "Given an assigned work order, when a technician opens the queue, then the current status is visible.",
+          "Given completion evidence is submitted, when it is accepted, then the order is pending review."
+        ]
+      },
+      {
+        "id": "US-02",
+        "stakeholder_id": "ST-02",
+        "want": "review evidence and approve closure",
+        "benefit": "maintain quality accountability",
+        "requirement_ids": [
+          "FR-02",
+          "FR-03",
+          "NFR-01"
+        ],
+        "acceptance_criteria": [
+          "Given a pending order, when an authorized supervisor approves, then the order closes and the decision is recorded.",
+          "Given a non-supervisor, when closure approval is attempted, then the action is denied."
+        ]
+      },
+      {
+        "id": "US-03",
+        "stakeholder_id": "ST-03",
+        "want": "view operational indicators",
+        "benefit": "identify bottlenecks",
+        "requirement_ids": [
+          "FR-03",
+          "FR-04"
+        ],
+        "acceptance_criteria": [
+          "Given recorded events, when a manager opens the report, then closure time and first-pass quality are calculated using approved definitions."
+        ]
+      },
+      {
+        "id": "US-04",
+        "stakeholder_id": "ST-01",
+        "want": "receive relevant status notifications",
+        "benefit": "reduce manual follow-up",
+        "requirement_ids": [
+          "FR-05"
+        ],
+        "acceptance_criteria": [
+          "Given an agreed status transition, when it occurs, then the configured notification is sent."
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "id": "R-01",
+        "description": "Incomplete evidence or inconsistent review rules could undermine quality measurements.",
+        "likelihood": "Unknown",
+        "impact": "Unknown",
+        "mitigation": "Agree checklist and review definitions before rollout."
+      },
+      {
+        "id": "R-02",
+        "description": "Integration capabilities may limit notification delivery.",
+        "likelihood": "Unknown",
+        "impact": "Unknown",
+        "mitigation": "Assess platform and channels before selecting integration."
+      }
+    ],
+    "constraints": [
+      {
+        "description": "Human supervisor approval is required before closure.",
+        "evidence": {
+          "origin": "explicit",
+          "source_quote": "A human supervisor must approve closure.",
+          "rationale": "Mandatory stated constraint."
+        }
+      }
+    ],
+    "assumptions": [
+      "Proposed priorities are not approved.",
+      "The stated volumes are sizing context, not capacity limits."
+    ],
+    "open_questions": [
+      {
+        "question": "Which platform and integration channels are available?",
+        "rationale": "Determine feasible design."
+      },
+      {
+        "question": "What constitutes a passed quality review?",
+        "rationale": "Define quality criteria and KPI."
+      },
+      {
+        "question": "What budget and delivery deadline apply?",
+        "rationale": "Determine release scope."
+      },
+      {
+        "question": "How are business days and closure events defined?",
+        "rationale": "Ensure comparable measurement."
+      }
+    ],
+    "kpis": [
+      {
+        "id": "KPI-01",
+        "name": "Average closure time",
+        "formula": "Sum of business days from work-order creation to closure / number of closed orders",
+        "unit": "business days",
+        "data_source": "Proposed work-order timestamps",
+        "frequency": "Weekly",
+        "baseline": "3 business days, reported",
+        "proposed_target": "2 business days, stated goal",
+        "objective_ids": [
+          "BO-01",
+          "BO-03"
+        ]
+      },
+      {
+        "id": "KPI-02",
+        "name": "First-pass quality",
+        "formula": "Orders passing first review / orders receiving first review × 100",
+        "unit": "%",
+        "data_source": "Proposed review events",
+        "frequency": "Weekly",
+        "baseline": null,
+        "proposed_target": null,
+        "objective_ids": [
+          "BO-02",
+          "BO-03"
+        ]
+      }
+    ],
+    "automation_opportunities": [
+      {
+        "id": "AUTO-01",
+        "description": "Status notifications",
+        "trigger": "Approved status transition",
+        "proposed_action": "Notify assigned user",
+        "integration": "Approved messaging channel, not confirmed",
+        "expected_benefit": "Reduce manual follow-up",
+        "complexity": "Unknown",
+        "human_oversight": "Supervisors approve closure independently of notifications.",
+        "requirement_ids": [
+          "FR-05"
+        ]
+      }
+    ]
+  },
+  "quality_report": {
+    "rules_version": "1.0",
+    "status": "review_needed",
+    "summary": {
+      "errors": 0,
+      "warnings": 3
+    },
+    "metrics": {
+      "identifier_count": 25,
+      "unique_identifier_count": 25,
+      "references_total": 27,
+      "references_valid": 27,
+      "explicit_quotes_total": 4,
+      "explicit_quotes_verified": 4,
+      "objectives_total": 3,
+      "objectives_with_kpi": 3,
+      "in_scope_system_requirements_total": 6,
+      "in_scope_system_requirements_with_story": 6,
+      "priority_distribution": {
+        "Must": 8,
+        "Should": 2,
+        "Could": 0,
+        "Won't": 0
+      }
+    },
+    "issues": [
+      {
+        "code": "risk_rating_pending",
+        "severity": "warning",
+        "path": "risks[0]",
+        "message": "Confirm impact and likelihood; unknown is preferable to invented ratings."
+      },
+      {
+        "code": "risk_rating_pending",
+        "severity": "warning",
+        "path": "risks[1]",
+        "message": "Confirm impact and likelihood; unknown is preferable to invented ratings."
+      },
+      {
+        "code": "must_priority_concentration",
+        "severity": "warning",
+        "path": "requirements",
+        "message": "At least 80% of requirements are Must; review trade-offs. This is a product heuristic, not a MoSCoW rule."
+      }
+    ],
+    "traceability": [
+      {
+        "system_requirement_id": "FR-01",
+        "category": "functional",
+        "priority": "Must",
+        "business_requirement_ids": [
+          "BR-01"
+        ],
+        "objective_ids": [
+          "BO-01"
+        ],
+        "user_story_ids": [
+          "US-01"
+        ],
+        "acceptance_criteria_count": 2,
+        "kpi_ids": [
+          "KPI-01"
+        ]
+      },
+      {
+        "system_requirement_id": "FR-02",
+        "category": "functional",
+        "priority": "Must",
+        "business_requirement_ids": [
+          "BR-02"
+        ],
+        "objective_ids": [
+          "BO-02"
+        ],
+        "user_story_ids": [
+          "US-01",
+          "US-02"
+        ],
+        "acceptance_criteria_count": 4,
+        "kpi_ids": [
+          "KPI-02"
+        ]
+      },
+      {
+        "system_requirement_id": "FR-03",
+        "category": "functional",
+        "priority": "Must",
+        "business_requirement_ids": [
+          "BR-03"
+        ],
+        "objective_ids": [
+          "BO-03"
+        ],
+        "user_story_ids": [
+          "US-02",
+          "US-03"
+        ],
+        "acceptance_criteria_count": 3,
+        "kpi_ids": [
+          "KPI-01",
+          "KPI-02"
+        ]
+      },
+      {
+        "system_requirement_id": "FR-04",
+        "category": "functional",
+        "priority": "Must",
+        "business_requirement_ids": [
+          "BR-03"
+        ],
+        "objective_ids": [
+          "BO-03"
+        ],
+        "user_story_ids": [
+          "US-03"
+        ],
+        "acceptance_criteria_count": 1,
+        "kpi_ids": [
+          "KPI-01",
+          "KPI-02"
+        ]
+      },
+      {
+        "system_requirement_id": "FR-05",
+        "category": "functional",
+        "priority": "Should",
+        "business_requirement_ids": [
+          "BR-04"
+        ],
+        "objective_ids": [
+          "BO-01"
+        ],
+        "user_story_ids": [
+          "US-04"
+        ],
+        "acceptance_criteria_count": 1,
+        "kpi_ids": [
+          "KPI-01"
+        ]
+      },
+      {
+        "system_requirement_id": "NFR-01",
+        "category": "non-functional",
+        "priority": "Must",
+        "business_requirement_ids": [
+          "BR-02"
+        ],
+        "objective_ids": [
+          "BO-02"
+        ],
+        "user_story_ids": [
+          "US-02"
+        ],
+        "acceptance_criteria_count": 2,
+        "kpi_ids": [
+          "KPI-02"
+        ]
+      }
+    ]
+  },
+  "review_required": true,
+  "demo_metadata": {
+    "name": "Operational Excellence",
+    "description": "Field service, quality review and operational reporting",
+    "provenance": "authored_example"
+  }
+}

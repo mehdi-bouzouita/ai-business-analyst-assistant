@@ -833,8 +833,8 @@
     ]
   },
   "demo_metadata": {
-    "id": "erp-procurement",
-    "label": "ERP & Procurement",
-    "origin": "Recorded AI generation on fictional business context"
+    "name": "ERP & Procurement",
+    "description": "Purchase requests, approvals and ERP integration",
+    "provenance": "recorded_ai"
   }
 }
