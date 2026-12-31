@@ -11,6 +11,9 @@ def create_app(config: dict | None = None, *, provider: AnalysisProvider | None 
     app.config.from_mapping(MAX_CONTENT_LENGTH=128 * 1024)
     if config is not None:
         app.config.update(config)
+    if provider is None and not app.testing:
+        from app.providers.configuration import provider_from_environment
+        provider = provider_from_environment()
     app.extensions["analysis_service"] = AnalysisService(provider)
     app.register_blueprint(api)
 
