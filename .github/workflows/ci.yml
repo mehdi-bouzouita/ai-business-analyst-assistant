@@ -94,3 +94,28 @@ jobs:
         run: |
           docker logs analystai-ci || true
           docker rm -f analystai-ci || true
+  deploy-pages:
+    needs: [quality, dependency-audit, container-smoke]
+    if: ${{ success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event.repository.private == false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload static frontend
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: frontend
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
