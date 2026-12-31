@@ -224,3 +224,11 @@ __marimo__/
 
 # Local IDE settings
 .vscode/
+
+# Local test artifacts
+.coverage
+coverage.xml
+htmlcov/
+.ruff_cache/
+playwright-report/
+test-results/
