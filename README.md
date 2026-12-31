@@ -9,6 +9,18 @@
 
 AnalystAI is an independent portfolio project that turns a natural-language business need into a structured business analysis workspace. It combines real LLM generation with deterministic validation, requirements traceability and human review. It is intended to demonstrate business analysis, IT consulting, software engineering and responsible AI design—not to replace a qualified analyst.
 
+
+[![Launch AnalystAI](https://img.shields.io/badge/Launch_AnalystAI-Live_Demo-3459B7?style=for-the-badge&logo=github&logoColor=white)](https://mehdi-bouzouita.github.io/ai-business-analyst-assistant/)
+
+**Try the interactive public demo — no account, installation or API key required.**
+
+Explore three fictional business scenarios, structured requirements,
+user stories, quality reports, traceability matrices and deliverable exports.
+
+Live AI generation is available through the local Flask or Docker
+installation with a configured OpenAI API key.
+
+
 ![AnalystAI overview, recorded ERP scenario running locally](assets/workspace.webp)
 
 ## Explore the product
