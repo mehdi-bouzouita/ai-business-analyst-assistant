@@ -1,5 +1,6 @@
 """AnalystAI application factory."""
-from flask import Flask, jsonify
+from pathlib import Path
+from flask import Flask, redirect, url_for
 from werkzeug.exceptions import HTTPException
 from app.providers.base import AnalysisProvider
 from app.routes.api import api
@@ -7,7 +8,8 @@ from app.services.analysis_service import AnalysisService
 
 
 def create_app(config: dict | None = None, *, provider: AnalysisProvider | None = None) -> Flask:
-    app = Flask(__name__)
+    frontend = Path(__file__).resolve().parents[1] / "frontend"
+    app = Flask(__name__, static_folder=str(frontend), static_url_path="/workspace")
     app.config.from_mapping(MAX_CONTENT_LENGTH=128 * 1024)
     if config is not None:
         app.config.update(config)
@@ -16,6 +18,14 @@ def create_app(config: dict | None = None, *, provider: AnalysisProvider | None 
         provider = provider_from_environment()
     app.extensions["analysis_service"] = AnalysisService(provider)
     app.register_blueprint(api)
+
+    @app.get("/")
+    def home():
+        return redirect(url_for("workspace"))
+
+    @app.get("/workspace/")
+    def workspace():
+        return app.send_static_file("index.html")
 
     @app.errorhandler(HTTPException)
     def handle_http_error(exc):
