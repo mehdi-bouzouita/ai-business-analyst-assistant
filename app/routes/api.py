@@ -4,6 +4,7 @@ from pydantic import ValidationError
 from app.providers.base import ProviderFailure, ProviderUnavailable
 from app.schemas.analysis_request import AnalysisRequest
 from app.schemas.business_analysis import BusinessAnalysis
+from app.services.quality_service import evaluate_quality
 
 api = Blueprint("api", __name__, url_prefix="/api")
 
@@ -54,4 +55,5 @@ def analyze():
     except ValidationError:
         return error("invalid_provider_output", "The provider returned an invalid analysis.", 502)
 
-    return jsonify(analysis=draft.model_dump(mode="json"), review_required=True)
+    return jsonify(analysis=draft.model_dump(mode="json"), review_required=True,
+                   quality_report=evaluate_quality(draft, payload.business_context))

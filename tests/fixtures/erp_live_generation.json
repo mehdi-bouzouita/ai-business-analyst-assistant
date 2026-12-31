@@ -1,0 +1,586 @@
+{
+  "business_context": "A mid-sized manufacturing company with 150 employees\nprocesses approximately 300 purchase requests per month.\n\nPurchase requests are currently managed through Excel\nspreadsheets and email. The average approval time is\nfour business days. Duplicate requests, missing\ninformation and limited traceability are recurring issues.\n\nThe company wants to reduce average approval time to\none business day, centralize purchase requests,\nautomate approval notifications and integrate the new\nworkflow with its existing ERP system.\n\nProcurement officers, department managers, finance\nemployees and IT administrators will use the solution.\n\nManagement wants real-time visibility into procurement\nperformance. Financial approvals must remain under\nhuman control.\n\nThe ERP vendor, project budget, approval thresholds\nand implementation deadline have not yet been confirmed.",
+  "analysis": {
+    "assumptions": [
+      "The approximately 300 monthly requests and 150 employees are context for initial sizing, not confirmed capacity limits.",
+      "The proposed post-approval ERP transfer is subject to agreement on integration direction and timing.",
+      "Management access to the solution is assumed for reporting and requires confirmation.",
+      "MoSCoW priorities are proposed, not confirmed stakeholder decisions."
+    ],
+    "automation_opportunities": [
+      {
+        "complexity": "Unknown",
+        "description": "Approval assignment notification",
+        "expected_benefit": "Reduce manual follow-up and help approvers respond promptly.",
+        "human_oversight": "The approver reviews the request and makes the decision; notification does not approve it.",
+        "id": "AUTO-01",
+        "integration": "Notification channel to be confirmed.",
+        "proposed_action": "Send the assigned approver a notification containing a link or reference to the request.",
+        "requirement_ids": [
+          "FR-03",
+          "FR-04"
+        ],
+        "trigger": "A request is assigned to an approver."
+      },
+      {
+        "complexity": "Unknown",
+        "description": "Request quality checks",
+        "expected_benefit": "Reduce avoidable omissions and surface possible duplicates earlier.",
+        "human_oversight": "A user reviews duplicate warnings and resolves the request.",
+        "id": "AUTO-02",
+        "integration": "Central request records; matching fields and any external sources to be confirmed.",
+        "proposed_action": "Check mandatory fields and flag potential duplicates using agreed rules.",
+        "requirement_ids": [
+          "FR-01",
+          "FR-02"
+        ],
+        "trigger": "A user attempts to submit a request."
+      },
+      {
+        "complexity": "Unknown",
+        "description": "ERP transfer after approval",
+        "expected_benefit": "Reduce manual re-entry and make transfer failures visible.",
+        "human_oversight": "Authorized staff investigate failures; financial approvals remain human decisions.",
+        "id": "AUTO-03",
+        "integration": "Existing ERP; vendor, interface and data mapping to be confirmed.",
+        "proposed_action": "Transfer agreed data to the ERP and expose failures for investigation.",
+        "requirement_ids": [
+          "FR-03",
+          "FR-05"
+        ],
+        "trigger": "A request completes its required approvals, subject to confirmation of integration timing."
+      }
+    ],
+    "business_requirements": [
+      {
+        "description": "Provide a centralized workflow for submitting and tracking purchase requests.",
+        "evidence": {
+          "origin": "explicit",
+          "rationale": "Centralization is explicitly requested.",
+          "source_quote": "centralize purchase requests"
+        },
+        "id": "BR-01",
+        "objective_ids": [
+          "BO-01",
+          "BO-02"
+        ],
+        "priority": "Must",
+        "priority_rationale": "Proposed Must: centralization is a stated project goal."
+      },
+      {
+        "description": "Reduce incomplete and duplicate requests and preserve a traceable request history.",
+        "evidence": {
+          "origin": "inferred",
+          "rationale": "The requirement responds to the stated issues; specific controls remain to be agreed.",
+          "source_quote": null
+        },
+        "id": "BR-02",
+        "objective_ids": [
+          "BO-02"
+        ],
+        "priority": "Must",
+        "priority_rationale": "Proposed Must: these are recurring issues the new workflow should address."
+      },
+      {
+        "description": "Notify appropriate approvers and retain human control of financial approval decisions.",
+        "evidence": {
+          "origin": "inferred",
+          "rationale": "This combines the requested notifications with the stated financial approval constraint.",
+          "source_quote": null
+        },
+        "id": "BR-03",
+        "objective_ids": [
+          "BO-01",
+          "BO-03"
+        ],
+        "priority": "Must",
+        "priority_rationale": "Proposed Must: notifications are a stated goal and human financial control is mandatory."
+      },
+      {
+        "description": "Exchange purchase request information with the existing ERP system.",
+        "evidence": {
+          "origin": "explicit",
+          "rationale": "The desired ERP integration is stated; its detailed scope is not.",
+          "source_quote": "integrate the new\nworkflow with its existing ERP system"
+        },
+        "id": "BR-04",
+        "objective_ids": [
+          "BO-03"
+        ],
+        "priority": "Must",
+        "priority_rationale": "Proposed Must: ERP integration is an explicit project goal."
+      },
+      {
+        "description": "Provide management with current procurement performance information.",
+        "evidence": {
+          "origin": "explicit",
+          "rationale": "Management's reporting need is stated directly.",
+          "source_quote": "Management wants real-time visibility into procurement\nperformance."
+        },
+        "id": "BR-05",
+        "objective_ids": [
+          "BO-04"
+        ],
+        "priority": "Must",
+        "priority_rationale": "Proposed Must: real-time performance visibility is explicitly requested."
+      }
+    ],
+    "constraints": [
+      {
+        "description": "Financial approval decisions must remain under human control.",
+        "evidence": {
+          "origin": "explicit",
+          "rationale": "This is a stated mandatory operating constraint.",
+          "source_quote": "Financial approvals must remain under\nhuman control."
+        }
+      },
+      {
+        "description": "The workflow must integrate with the existing ERP system.",
+        "evidence": {
+          "origin": "explicit",
+          "rationale": "Integration with the existing ERP is a stated project requirement.",
+          "source_quote": "integrate the new\nworkflow with its existing ERP system"
+        }
+      }
+    ],
+    "executive_summary": "The company seeks to centralize purchase requests, reduce average approval time from four to one business day, automate notifications, integrate with its ERP and provide real-time performance visibility. Financial approvals must remain under human control. Requirements and priorities below are proposed for review.",
+    "in_scope": [
+      "Centralized purchase request capture, tracking and approval",
+      "Missing-information checks and potential-duplicate alerts",
+      "Human-controlled financial approvals and automated notifications",
+      "ERP integration for the purchase request workflow",
+      "Procurement performance visibility and request history"
+    ],
+    "kpis": [
+      {
+        "baseline": "4 business days, as stated; measurement definition not confirmed",
+        "data_source": "Current process baseline; proposed workflow submission and final-approval timestamps",
+        "formula": "Sum of business days from submission to final approval for requests approved in the reporting period / number of requests approved in the period; definition subject to confirmation.",
+        "frequency": "Monthly, with current value available on the dashboard",
+        "id": "KPI-01",
+        "name": "Average approval time",
+        "objective_ids": [
+          "BO-01",
+          "BO-04"
+        ],
+        "proposed_target": "1 business day, stated company goal",
+        "unit": "Business days"
+      },
+      {
+        "baseline": null,
+        "data_source": "Proposed workflow validation events",
+        "formula": "Submission attempts blocked for missing mandatory information / total submission attempts × 100.",
+        "frequency": "Monthly",
+        "id": "KPI-02",
+        "name": "Incomplete submission rate",
+        "objective_ids": [
+          "BO-02"
+        ],
+        "proposed_target": null,
+        "unit": "%"
+      },
+      {
+        "baseline": null,
+        "data_source": "Proposed workflow duplicate-review records",
+        "formula": "Requests confirmed by users as duplicates / total submitted requests × 100.",
+        "frequency": "Monthly",
+        "id": "KPI-03",
+        "name": "Confirmed duplicate rate",
+        "objective_ids": [
+          "BO-02"
+        ],
+        "proposed_target": null,
+        "unit": "%"
+      }
+    ],
+    "objectives": [
+      {
+        "description": "Reduce average purchase request approval time to one business day.",
+        "evidence": {
+          "origin": "explicit",
+          "rationale": "The company states the desired approval-time outcome.",
+          "source_quote": "reduce average approval time to\none business day"
+        },
+        "id": "BO-01"
+      },
+      {
+        "description": "Centralize requests and address duplicates, missing information and limited traceability.",
+        "evidence": {
+          "origin": "inferred",
+          "rationale": "Centralization is requested, and the stated recurring issues identify improvements the workflow should support.",
+          "source_quote": null
+        },
+        "id": "BO-02"
+      },
+      {
+        "description": "Automate approval notifications and integrate the workflow with the ERP while retaining human financial approval.",
+        "evidence": {
+          "origin": "inferred",
+          "rationale": "This combines the stated automation and integration goals with the human-control constraint.",
+          "source_quote": null
+        },
+        "id": "BO-03"
+      },
+      {
+        "description": "Give management real-time visibility into procurement performance.",
+        "evidence": {
+          "origin": "explicit",
+          "rationale": "The desired management visibility is stated directly.",
+          "source_quote": "Management wants real-time visibility into procurement\nperformance."
+        },
+        "id": "BO-04"
+      }
+    ],
+    "open_questions": [
+      {
+        "question": "Which ERP vendor and version are in use, and what integration interfaces are available?",
+        "rationale": "The vendor is unconfirmed and integration feasibility and design depend on the available interfaces."
+      },
+      {
+        "question": "What are the project budget and implementation deadline?",
+        "rationale": "Neither has been confirmed and both affect delivery planning."
+      },
+      {
+        "question": "What approval stages, thresholds, roles, delegation rules and exception procedures apply?",
+        "rationale": "Routing and decision permissions cannot be finalized without these rules."
+      },
+      {
+        "question": "Which request fields are mandatory, and what matching rules should flag potential duplicates?",
+        "rationale": "Validation and duplicate checks need agreed, testable rules."
+      },
+      {
+        "question": "What ERP data should be exchanged, in which direction and at what workflow stage?",
+        "rationale": "The integration scope and proposed post-approval transfer are not yet confirmed."
+      },
+      {
+        "question": "What does real-time mean in measurable latency, and which performance measures and users should the dashboard support?",
+        "rationale": "Dashboard acceptance and access depend on agreed definitions."
+      },
+      {
+        "question": "How should approval time be measured, including start and end events, business calendars and returned or rejected requests?",
+        "rationale": "A consistent definition is needed to compare the current baseline with the one-day goal."
+      },
+      {
+        "question": "Which notification channels, additional triggers and failure-handling procedures are required?",
+        "rationale": "Only automated approval notifications are specified; operational details remain open."
+      },
+      {
+        "question": "Must existing spreadsheet and email request history be migrated?",
+        "rationale": "Historical data scope is not specified and could affect traceability and delivery effort."
+      }
+    ],
+    "out_of_scope": [
+      "Automated financial approval decisions"
+    ],
+    "problem_statement": "Purchase requests are managed through spreadsheets and email, with recurring duplicates, missing information and limited traceability. Average approval time is four business days against a management goal of one business day.",
+    "risks": [
+      {
+        "description": "Unknown ERP capabilities or vendor arrangements may complicate integration.",
+        "id": "R-01",
+        "impact": "Unknown",
+        "likelihood": "Unknown",
+        "mitigation": "Confirm the vendor, available interfaces, ownership and data mappings before committing to an integration design."
+      },
+      {
+        "description": "Unconfirmed approval thresholds and responsibilities may delay configuration or route requests incorrectly.",
+        "id": "R-02",
+        "impact": "Unknown",
+        "likelihood": "Unknown",
+        "mitigation": "Obtain approved routing rules, decision authorities and exception procedures from stakeholders."
+      },
+      {
+        "description": "Duplicate rules may miss duplicates or flag legitimate requests.",
+        "id": "R-03",
+        "impact": "Unknown",
+        "likelihood": "Unknown",
+        "mitigation": "Agree and test matching rules with procurement; keep the final assessment with a user."
+      },
+      {
+        "description": "The one-business-day goal may not be achieved by workflow automation alone.",
+        "id": "R-04",
+        "impact": "Unknown",
+        "likelihood": "Unknown",
+        "mitigation": "Measure approval stages and review bottlenecks and staffing practices with process owners."
+      }
+    ],
+    "stakeholders": [
+      {
+        "evidence": {
+          "origin": "explicit",
+          "rationale": "Procurement officers are named as users; their listed needs are inferred from the workflow issues.",
+          "source_quote": "Procurement officers, department managers, finance\nemployees and IT administrators will use the solution."
+        },
+        "id": "ST-01",
+        "needs": [
+          "Capture and track purchase requests",
+          "Identify incomplete or potentially duplicate requests"
+        ],
+        "role": "Procurement officers"
+      },
+      {
+        "evidence": {
+          "origin": "inferred",
+          "rationale": "Managers are named as users; their specific approval responsibilities require confirmation.",
+          "source_quote": null
+        },
+        "id": "ST-02",
+        "needs": [
+          "Receive and act on assigned approval requests"
+        ],
+        "role": "Department managers"
+      },
+      {
+        "evidence": {
+          "origin": "inferred",
+          "rationale": "Finance employees are named as users and financial decisions must remain human-controlled, but specific responsibilities are unconfirmed.",
+          "source_quote": null
+        },
+        "id": "ST-03",
+        "needs": [
+          "Review and make financial approval decisions"
+        ],
+        "role": "Finance employees"
+      },
+      {
+        "evidence": {
+          "origin": "inferred",
+          "rationale": "IT administrators are named users; administration and integration support are reasonable proposed responsibilities.",
+          "source_quote": null
+        },
+        "id": "ST-04",
+        "needs": [
+          "Administer access and support the ERP integration"
+        ],
+        "role": "IT administrators"
+      },
+      {
+        "evidence": {
+          "origin": "explicit",
+          "rationale": "Management and its visibility need are stated directly.",
+          "source_quote": "Management wants real-time visibility into procurement\nperformance."
+        },
+        "id": "ST-05",
+        "needs": [
+          "See current procurement performance"
+        ],
+        "role": "Management"
+      }
+    ],
+    "system_requirements": [
+      {
+        "business_requirement_ids": [
+          "BR-01"
+        ],
+        "category": "functional",
+        "description": "Allow authorized users to create and track purchase requests in a centralized workflow.",
+        "evidence": {
+          "origin": "proposed",
+          "rationale": "A shared request record and status are proposed to implement centralization.",
+          "source_quote": null
+        },
+        "id": "FR-01",
+        "priority": "Must",
+        "priority_rationale": "Proposed Must: supports the core centralized process."
+      },
+      {
+        "business_requirement_ids": [
+          "BR-02"
+        ],
+        "category": "functional",
+        "description": "Check agreed mandatory fields before submission and flag potential duplicates for user review.",
+        "evidence": {
+          "origin": "proposed",
+          "rationale": "Validation and advisory duplicate checks are proposed controls; fields and matching rules need agreement.",
+          "source_quote": null
+        },
+        "id": "FR-02",
+        "priority": "Must",
+        "priority_rationale": "Proposed Must: addresses two recurring request-quality issues."
+      },
+      {
+        "business_requirement_ids": [
+          "BR-03"
+        ],
+        "category": "functional",
+        "description": "Route requests to configured approvers and record their decisions; financial approval must be made by a human.",
+        "evidence": {
+          "origin": "proposed",
+          "rationale": "Configurable routing and decision capture are proposed; roles and thresholds are unconfirmed.",
+          "source_quote": null
+        },
+        "id": "FR-03",
+        "priority": "Must",
+        "priority_rationale": "Proposed Must: supports the approval workflow and mandatory human control."
+      },
+      {
+        "business_requirement_ids": [
+          "BR-03"
+        ],
+        "category": "functional",
+        "description": "Send a notification when a request is assigned to an approver.",
+        "evidence": {
+          "origin": "proposed",
+          "rationale": "Assignment is a proposed notification trigger; channels and additional triggers need confirmation.",
+          "source_quote": null
+        },
+        "id": "FR-04",
+        "priority": "Must",
+        "priority_rationale": "Proposed Must: approval notifications are explicitly requested."
+      },
+      {
+        "business_requirement_ids": [
+          "BR-04"
+        ],
+        "category": "functional",
+        "description": "Transfer agreed request data to the ERP after required approvals and expose transfer failures for review.",
+        "evidence": {
+          "origin": "proposed",
+          "rationale": "Post-approval transfer and failure visibility are proposed; direction, timing and data mapping require confirmation.",
+          "source_quote": null
+        },
+        "id": "FR-05",
+        "priority": "Must",
+        "priority_rationale": "Proposed Must: implements the stated ERP integration with visible failure handling."
+      },
+      {
+        "business_requirement_ids": [
+          "BR-02",
+          "BR-05"
+        ],
+        "category": "functional",
+        "description": "Record a request history including submission, status changes, approval decisions and their timestamps.",
+        "evidence": {
+          "origin": "proposed",
+          "rationale": "A timestamped history is proposed to address limited traceability and support measurement.",
+          "source_quote": null
+        },
+        "id": "FR-06",
+        "priority": "Must",
+        "priority_rationale": "Proposed Must: supports traceability and approval-time reporting."
+      },
+      {
+        "business_requirement_ids": [
+          "BR-05"
+        ],
+        "category": "functional",
+        "description": "Display current request volumes, statuses and average approval time to authorized management users.",
+        "evidence": {
+          "origin": "proposed",
+          "rationale": "These initial measures are proposed; management must confirm the dashboard content and calculation rules.",
+          "source_quote": null
+        },
+        "id": "FR-07",
+        "priority": "Must",
+        "priority_rationale": "Proposed Must: provides the requested performance visibility."
+      },
+      {
+        "business_requirement_ids": [
+          "BR-03",
+          "BR-05"
+        ],
+        "category": "non-functional",
+        "description": "Restrict request, decision and administration access according to authorized roles.",
+        "evidence": {
+          "origin": "proposed",
+          "rationale": "Role-based access is a proposed safeguard; the access model must be agreed.",
+          "source_quote": null
+        },
+        "id": "NFR-01",
+        "priority": "Must",
+        "priority_rationale": "Proposed Must: protects approval control and procurement information."
+      },
+      {
+        "business_requirement_ids": [
+          "BR-05"
+        ],
+        "category": "non-functional",
+        "description": "Keep management performance information current to an agreed real-time data-latency threshold.",
+        "evidence": {
+          "origin": "inferred",
+          "rationale": "A measurable latency threshold is needed to test real-time visibility, but no threshold was provided.",
+          "source_quote": null
+        },
+        "id": "NFR-02",
+        "priority": "Must",
+        "priority_rationale": "Proposed Must: supports the stated real-time visibility goal."
+      }
+    ],
+    "title": "Purchase Request Workflow — Draft for Stakeholder Review",
+    "user_stories": [
+      {
+        "acceptance_criteria": [
+          "Given a request is missing an agreed mandatory field, when the user submits it, then submission is blocked and the missing field is identified.",
+          "Given a request matches an agreed duplicate rule, when the user submits it, then a potential-duplicate warning is shown for review.",
+          "Given a valid request is submitted, when the user opens it, then its status and timestamped submission appear in its history."
+        ],
+        "benefit": "Requests are centralized and obvious omissions or potential duplicates can be reviewed.",
+        "id": "US-01",
+        "requirement_ids": [
+          "FR-01",
+          "FR-02",
+          "FR-06"
+        ],
+        "stakeholder_id": "ST-01",
+        "want": "Create and track a purchase request with quality checks."
+      },
+      {
+        "acceptance_criteria": [
+          "Given a request is assigned to a configured approver, when assignment occurs, then a notification is sent to that approver.",
+          "Given an authorized approver records a decision, when the request history is opened, then the decision and its timestamp are visible."
+        ],
+        "benefit": "Approvals can progress without relying on manual notification.",
+        "id": "US-02",
+        "requirement_ids": [
+          "FR-03",
+          "FR-04",
+          "FR-06"
+        ],
+        "stakeholder_id": "ST-02",
+        "want": "Receive assigned requests and record approval decisions."
+      },
+      {
+        "acceptance_criteria": [
+          "Given a request requires financial approval, when it reaches that step, then it remains pending until an authorized human records a decision.",
+          "Given a user lacks financial approval permission, when that user attempts to record a financial decision, then the action is denied."
+        ],
+        "benefit": "Financial approvals remain under human control.",
+        "id": "US-03",
+        "requirement_ids": [
+          "FR-03",
+          "NFR-01"
+        ],
+        "stakeholder_id": "ST-03",
+        "want": "Make financial approval decisions personally."
+      },
+      {
+        "acceptance_criteria": [
+          "Given a request has completed its required approvals, when the configured transfer is triggered, then the agreed request data is sent to the ERP.",
+          "Given an ERP transfer fails, when an authorized administrator reviews integration status, then the failure is visible for investigation.",
+          "Given a user lacks administration permission, when the user attempts an administrative action, then access is denied."
+        ],
+        "benefit": "The workflow remains controlled and integration failures can be addressed.",
+        "id": "US-04",
+        "requirement_ids": [
+          "FR-05",
+          "NFR-01"
+        ],
+        "stakeholder_id": "ST-04",
+        "want": "Control access and identify failed ERP transfers."
+      },
+      {
+        "acceptance_criteria": [
+          "Given an authorized management user opens the dashboard, when request data is available, then request volumes, statuses and average approval time are displayed.",
+          "Given a recorded request event, when the agreed data-latency threshold has elapsed, then the dashboard reflects that event."
+        ],
+        "benefit": "Management can monitor request volumes, status and approval time.",
+        "id": "US-05",
+        "requirement_ids": [
+          "FR-07",
+          "NFR-02"
+        ],
+        "stakeholder_id": "ST-05",
+        "want": "View current procurement performance."
+      }
+    ]
+  }
+}
