@@ -1,0 +1,16 @@
+# Allowlist: build only the runtime application and dependency manifest.
+**
+!requirements.txt
+!app/
+!app/**
+!frontend/
+!frontend/**
+# Exclusions take precedence over the directory allowlist.
+**/__pycache__/
+**/*.py[cod]
+**/.env
+**/.env.*
+**/.git/
+**/.venv/
+**/.pytest_cache/
+**/.DS_Store

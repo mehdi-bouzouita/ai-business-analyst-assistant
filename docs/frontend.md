@@ -15,7 +15,7 @@ Overview (including original context, scope, stakeholders, assumptions and quest
 
 ## Known limitations
 
-One demo scenario in this increment. More scenarios and exports are planned for the next increment. No editing, persistent storage, public live inference or authentication. Quality rules check observable structural properties, not semantic correctness; all results require stakeholder review. The client is coupled to the current API response contract. A future non-loopback connected deployment needs explicit environment configuration and security review.
+Three fictional scenarios and five export options are available; see [demo and exports](demo-and-exports.md). No editing, persistent storage, public live inference or authentication. Quality rules check observable structural properties, not semantic correctness; all results require stakeholder review. The client is coupled to the current API response contract. A future non-loopback connected deployment needs explicit environment configuration and security review.
 
 ## Manual browser checks
 
